@@ -15,3 +15,7 @@ def test_count_equals_same_type():
 def test_count_levels_space_in_log():
     lines = ["  INFO x\n"]
     assert count_levels(lines) == {"INFO": 1}
+
+def test_count_levels_tab():
+    lines = ["INFO\ta\n"]
+    assert count_levels(lines) == {"INFO": 1}
