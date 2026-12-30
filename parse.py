@@ -5,7 +5,7 @@ def count_levels(file):
     for line in file:
         if line.strip() == "":
             continue
-        key = line.split(" ")[0]
+        key = line.strip().split(" ")[0]
         counts[key] = counts.get(key, 0) + 1
     return counts
 
