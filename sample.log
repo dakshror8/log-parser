@@ -1,0 +1,6 @@
+INFO server started
+INFO request received
+ERROR database timeout
+WARNING slow response
+INFO request received
+ERROR connection refused
