@@ -3,6 +3,8 @@ import sys
 def count_levels(file):
     counts = {}
     for line in file:
+        if line == "\n" or line.strip() == "":
+            continue
         key = line.split(" ")[0]
         counts[key] = counts.get(key, 0) + 1
     return counts
