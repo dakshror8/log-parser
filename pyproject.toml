@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "log-parser"
+version = "0.1.0"
+requires-python = ">=3.12"   # your major.minor version
+
+[project.optional-dependencies]
+dev = ["pytest"]               # what do you need only for testing?
+
+[project.scripts]
+logcount = "parse:main"        # module_name:function_name
+
+[tool.setuptools]
+py-modules = ["parse"]
