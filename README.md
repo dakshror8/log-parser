@@ -5,10 +5,12 @@ Log-Parser parses log files and prints log-level counts.
 Python>=3.12
 
 ## Setup
+Windows users to see "Scripts" line.
 ```bash
 git clone https://github.com/dakshror8/log-parser.git
 cd log-parser
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate  # Linux/macOS
+# source .venv/Scripts/activate # Windows (Git Bash)
 python -m pip install -e ".[dev]"
 ```
 
@@ -16,8 +18,9 @@ python -m pip install -e ".[dev]"
 ```bash
 logcount sample.log
 ```
-```
+
 Output:
+```
 {'INFO': 3, 'ERROR': 2, 'WARNING': 1}
 ```
 
