@@ -21,8 +21,8 @@ Output:
 {'INFO': 3, 'ERROR': 2, 'WARNING': 1}
 ```
 
-How a log line is read?
-The first word is treated as the level, and blank lines are ignored. Add that it doesn't check whether the word is a real level, so hello world counts hello.
+"How a log line is read:"
+The first word is treated as the level, and blank lines are ignored. It doesn't check whether the word is a real level, so hello world counts hello.
 
 ## Tests
 ```bash
