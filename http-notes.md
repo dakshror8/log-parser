@@ -59,4 +59,21 @@ Server: Code-200, Protocol- HTTP/1.1 and Content(json)- Header, Body of response
 "-I" flag asks for the headers a GET request would return. 
 
 Content-type difference-
-"application/octet-stream" represents raw bytes without any encoding support. It is returned by a minimal/simple server such as out python http server. "application/json" represents JSON-type content with UTF-8 encoding support. It's easy to read for user facing websites.
+application/octet-stream means "just bytes, type unknown". This server guesses the type from the file extension and doesn't recognise ".log", so it falls back to that. It says nothing about encoding support. 
+"application/json" tells the client to parse the body as JSON. It's mainly for programs to read, and charset=utf-8 states the text encoding.
+
+1. Difference between 4xx and 5xx status codes:
+4xx status codes include client-side errors(request sent by browser or app is invalid) whereas 5xx status code include server-side errors(the request was valid but the server failed to fulfill it). Root cause: For 4xx, invalid syntax, missing authentication, forbidden access, incomplete request, too many requests. For 5xx, server crash, database failure, timeout, misconfigured backend infrastructure.
+
+2. Your API receives {"age": "abc"} where a number is expected.
+Your API's database is down. Which class now?
+422 (Unprocessable Entity), where the request syntax is correct but the data fail to satisfy business rules or validation like age must be a number.
+It's also what FastAPI returns by default for this kind of validation error. A small wording point: "age must be a number" is input validation (checking type and shape), not a business rule. A business rule would be something like "you must be 18 to book".
+
+3. Which class should it return, and why?
+Code	Name	When
+500	Internal Server Error	Something failed unexpectedly, such as an unhandled exception
+501	Not Implemented	The server doesn't support that method, as with your POST
+503	Service Unavailable	The server can't handle requests right now
+
+For a database outage, 503 is the most informative choice, because it tells the client the problem may be temporary. An unhandled database exception would typically surface as 500.
