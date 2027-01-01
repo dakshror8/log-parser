@@ -11,20 +11,20 @@ def count_levels(file):
 
 def main():
     if len(sys.argv) == 1:
-        print("usage: logcount\nlogcount: No path provided", file=sys.stderr)
+        print("usage: logcount <file>\nlogcount: No path provided", file=sys.stderr)
         return 2
     try:
         path = sys.argv[1]
         with open(path, "r") as file:
             level_count = count_levels(file)
-    except FileNotFoundError:
-        print(f"usage: logcount {sys.argv[1]}\nlogcount: cannot read {sys.argv[1]}: No such file or directory", file=sys.stderr)
+    except FileNotFoundError as e:
+        print(f"logcount: cannot read {sys.argv[1]}: {e.strerror}", file=sys.stderr)
         return 1
-    except IsADirectoryError:
-        print(f"usage: logcount {sys.argv[1]}\nlogcount: cannot read '{sys.argv[1]}': Is a directory: '{sys.argv[1]}'", file=sys.stderr)
+    except IsADirectoryError as e:
+        print(f"logcount: cannot read '{sys.argv[1]}': {e.strerror}", file=sys.stderr)
         return 1
-    except PermissionError:
-        print(f"usage: logcount {sys.argv[1]}\nlogcount: cannot read '{sys.argv[1]}': Permission denied", file=sys.stderr)
+    except PermissionError as e:
+        print(f"logcount: cannot read '{sys.argv[1]}': {e.strerror}", file=sys.stderr)
         return 1
     
     print(level_count)
