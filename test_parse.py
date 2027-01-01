@@ -29,10 +29,10 @@ def test_missing_file(monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["logcount", "nope.log"])
     assert main() == 1
     captured = capsys.readouterr()
-    assert captured.err.startswith("logcount: cannot read nope.log")
+    assert captured.err.startswith("logcount: cannot read nope.log: ")
 
 def test_argument_directory(monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["logcount", "."])
     assert main() == 1
     captured = capsys.readouterr()
-    assert captured.err.startswith("logcount: cannot read '.'")
+    assert captured.err.startswith("logcount: cannot read .: ")

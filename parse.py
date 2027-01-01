@@ -17,14 +17,8 @@ def main():
         path = sys.argv[1]
         with open(path, "r") as file:
             level_count = count_levels(file)
-    except FileNotFoundError as e:
+    except (FileNotFoundError, IsADirectoryError, PermissionError) as e:
         print(f"logcount: cannot read {sys.argv[1]}: {e.strerror}", file=sys.stderr)
-        return 1
-    except IsADirectoryError as e:
-        print(f"logcount: cannot read '{sys.argv[1]}': {e.strerror}", file=sys.stderr)
-        return 1
-    except PermissionError as e:
-        print(f"logcount: cannot read '{sys.argv[1]}': {e.strerror}", file=sys.stderr)
         return 1
     
     print(level_count)
