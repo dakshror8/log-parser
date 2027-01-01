@@ -20,6 +20,9 @@ def main():
     except FileNotFoundError:
         print(f"usage: logcount {sys.argv[1]}\nlogcount: cannot read {sys.argv[1]}: No such file or directory", file=sys.stderr)
         return 1
+    except IsADirectoryError:
+        print(f"usage: logcount {sys.argv[1]}\nlogcount: cannot read '{sys.argv[1]}': Is a directory: '{sys.argv[1]}'", file=sys.stderr)
+        return 1
     except PermissionError:
         print(f"usage: logcount {sys.argv[1]}\nlogcount: cannot read '{sys.argv[1]}': Permission denied", file=sys.stderr)
         return 1
