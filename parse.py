@@ -10,12 +10,24 @@ def count_levels(file):
     return counts
 
 def main():
-    path = sys.argv[1]
-    with open(path, "r") as file:
-        level_count = count_levels(file)
-
+    if len(sys.argv) == 1:
+        print("No path given", file=sys.stderr)
+        return 1
+    try:
+        path = sys.argv[1]
+        with open(path, "r") as file:
+            level_count = count_levels(file)
+    except FileNotFoundError:
+        print(f"No such file or directory: '{sys.argv[1]}'", file=sys.stderr)
+        return 1
+    except PermissionError:
+        print(f"Permission denied: '{sys.argv[1]}'", file=sys.stderr)
+        return 1
+    
     print(level_count)
+    return 0
+    
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

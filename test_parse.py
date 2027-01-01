@@ -1,4 +1,4 @@
-from parse import count_levels
+from parse import count_levels, main
 
 def test_counts_each_level():
     lines = ["INFO a\n", "ERROR b\n", "INFO c\n"]
@@ -19,3 +19,18 @@ def test_count_levels_space_in_log():
 def test_count_levels_tab():
     lines = ["INFO\ta\n"]
     assert count_levels(lines) == {"INFO": 1}
+
+def test_no_argument(monkeypatch, capsys):
+    monkeypatch.setattr("sys.argv", ["logcount"])
+    assert main() == 1
+    assert capsys.readouterr().err == "No path given\n"
+
+def test_missing_file(monkeypatch, capsys):
+    monkeypatch.setattr("sys.argv", ["logcount", "nope.log"])
+    assert main() == 1
+    assert capsys.readouterr().err == "No such file or directory: 'nope.log'\n"
+
+def test_argument_directory(monkeypatch, capsys):
+    monkeypatch.setattr("sys.argv", ["logcount", "."])
+    assert main() == 1
+    assert capsys.readouterr().err == "Permission denied: '.'\n"
