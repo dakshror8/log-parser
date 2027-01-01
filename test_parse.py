@@ -22,15 +22,15 @@ def test_count_levels_tab():
 
 def test_no_argument(monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["logcount"])
-    assert main() == 1
-    assert capsys.readouterr().err == "No path given\n"
+    assert main() == 2
+    assert capsys.readouterr().err == "usage: logcount\nlogcount: No path provided\n"
 
 def test_missing_file(monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["logcount", "nope.log"])
     assert main() == 1
-    assert capsys.readouterr().err == "No such file or directory: 'nope.log'\n"
+    assert capsys.readouterr().err == "usage: logcount nope.log\nlogcount: cannot read nope.log: No such file or directory\n"
 
 def test_argument_directory(monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["logcount", "."])
     assert main() == 1
-    assert capsys.readouterr().err == "Permission denied: '.'\n"
+    assert capsys.readouterr().err == "usage: logcount .\nlogcount: cannot read '.': Permission denied\n"
