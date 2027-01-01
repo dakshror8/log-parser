@@ -33,4 +33,4 @@ def test_missing_file(monkeypatch, capsys):
 def test_argument_directory(monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["logcount", "."])
     assert main() == 1
-    assert capsys.readouterr().err == "usage: logcount .\nlogcount: cannot read '.': Is a directory: '.'"
+    assert capsys.readouterr().err == "usage: logcount .\nlogcount: cannot read '.': Is a directory: '.'\n"
